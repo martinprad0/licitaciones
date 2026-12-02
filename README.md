@@ -40,7 +40,7 @@ datos.gov.co (Socrata API)             ingest.py (every 6 h)                 ser
 ## Run it
 
 ```sh
-python3 ingest.py --dias 90     # first load (a few minutes); later runs are incremental
+python3 ingest.py --dias 90     # first load; later runs are incremental
 python3 server.py --port 8787   # http://127.0.0.1:8787
 ```
 
