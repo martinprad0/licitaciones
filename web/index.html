@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figaro Licitaciones — contratación pública en Colombia</title>
+<meta name="description" content="Buscador de procesos de contratación pública de Colombia con datos abiertos de SECOP I y SECOP II.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">F</span> Figaro <strong>Licitaciones</strong></div>
+  <form id="quick" class="quick" role="search">
+    <input id="q" type="search" placeholder="Buscar en objeto, entidad, número o contratista…" autocomplete="off" aria-label="Búsqueda rápida">
+    <button type="submit">Buscar</button>
+  </form>
+  <div id="sync" class="sync"></div>
+</header>
+
+<section class="resumen" aria-label="Resumen">
+  <div class="cifra"><span id="r-total">–</span><small>procesos en la base</small></div>
+  <div class="cifra"><span id="r-s2">–</span><small>SECOP II, <span class="r-dia"></span></small></div>
+  <div class="cifra"><span id="r-s1">–</span><small>SECOP I, <span class="r-dia"></span></small></div>
+  <figure class="grafica">
+    <svg id="chart" viewBox="0 0 300 48" preserveAspectRatio="none" role="img" aria-label="Procesos publicados por día, últimos 30 días"></svg>
+    <figcaption>Publicados por día, últimos 30 días</figcaption>
+  </figure>
+</section>
+
+<div class="layout">
+  <aside class="side">
+    <nav class="vistas" aria-label="Vistas">
+      <button data-vista="todos" class="activa">Todos los procesos</button>
+      <button data-vista="seguimientos">Mis seguimientos <span id="n-seg" class="pill">0</span></button>
+    </nav>
+    <h2>Mis perfiles</h2>
+    <p class="ayuda">Un perfil guarda los filtros actuales para volver a aplicarlos con un clic. Se guardan en este navegador.</p>
+    <ul id="perfiles" class="perfiles"></ul>
+    <form id="nuevo-perfil" class="nuevo-perfil">
+      <input id="perfil-nombre" placeholder="Nombre del perfil" maxlength="40" aria-label="Nombre del perfil" required>
+      <button type="submit">Guardar filtros</button>
+    </form>
+    <h2>Filtros</h2>
+    <label>Departamento <select id="f-depto"><option value="">Todos</option></select></label>
+    <label>Modalidad <select id="f-modalidad"><option value="">Todas</option></select></label>
+    <label>Estado <select id="f-estado"><option value="">Todos</option></select></label>
+    <label>Tipo de contrato <select id="f-tipo"><option value="">Todos</option></select></label>
+    <div class="par">
+      <label>Cuantía mín. <input id="f-min" type="number" min="0" step="1000000" inputmode="numeric"></label>
+      <label>Cuantía máx. <input id="f-max" type="number" min="0" step="1000000" inputmode="numeric"></label>
+    </div>
+    <div class="par">
+      <label>Desde <input id="f-desde" type="date"></label>
+      <label>Hasta <input id="f-hasta" type="date"></label>
+    </div>
+    <label>Código UNSPSC empieza por <input id="f-unspsc" inputmode="numeric" pattern="\d{2,8}" placeholder="p. ej. 8111"></label>
+    <label class="check"><input id="f-abiertos" type="checkbox"> Solo con recepción de ofertas abierta</label>
+    <button id="limpiar" class="secundario" type="button">Limpiar filtros</button>
+  </aside>
+
+  <main>
+    <div class="barra">
+      <div id="conteo" class="conteo" aria-live="polite">Cargando…</div>
+      <div class="pag">
+        <button id="prev" type="button" aria-label="Página anterior">‹</button>
+        <span id="pagina"></span>
+        <button id="next" type="button" aria-label="Página siguiente">›</button>
+      </div>
+    </div>
+    <div class="tabla-wrap">
+      <table id="tabla">
+        <thead>
+          <tr>
+            <th class="c-seg"><span class="sr">Seguir</span></th>
+            <th>Portal</th>
+            <th data-sort="entidad">Entidad</th>
+            <th>Objeto</th>
+            <th data-sort="cuantia" class="num">Cuantía</th>
+            <th>Modalidad</th>
+            <th>Número</th>
+            <th>Estado</th>
+            <th data-sort="fecha">Publicación</th>
+            <th data-sort="cierre">Cierre</th>
+            <th>Ubicación</th>
+            <th>Contratista</th>
+          </tr>
+          <tr class="filtros">
+            <td></td>
+            <td><select id="c-fuente" aria-label="Portal"><option value="">Todos</option><option value="S1">SECOP I</option><option value="S2">SECOP II</option></select></td>
+            <td><input id="c-entidad" placeholder="Buscar" aria-label="Entidad"></td>
+            <td><input id="c-objeto" placeholder="Buscar" aria-label="Objeto"></td>
+            <td></td>
+            <td></td>
+            <td><input id="c-numero" placeholder="Buscar" aria-label="Número"></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td><input id="c-contratista" placeholder="Buscar" aria-label="Contratista"></td>
+          </tr>
+        </thead>
+        <tbody id="filas"></tbody>
+      </table>
+    </div>
+    <p class="nota">Fuente: datos abiertos de Colombia Compra Eficiente (SECOP I y SECOP II) publicados en datos.gov.co. Esta página no es un sitio oficial; verifica siempre el proceso en el portal de origen.</p>
+  </main>
+</div>
+
+<dialog id="detalle" aria-labelledby="d-titulo">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">×</button></form>
+  <div id="d-cuerpo"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

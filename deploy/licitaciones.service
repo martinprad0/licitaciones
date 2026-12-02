@@ -1,0 +1,14 @@
+# Servicio de usuario: copiar a ~/.config/systemd/user/ y ajustar WorkingDirectory.
+[Unit]
+Description=Figaro Licitaciones (servidor web)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/licitaciones
+ExecStart=/usr/bin/python3 server.py --host 127.0.0.1 --port 8787
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target
